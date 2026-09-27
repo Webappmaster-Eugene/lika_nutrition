@@ -77,6 +77,8 @@ export default function FAQ() {
                   >
                     <button
                       onClick={() => toggleItem(index)}
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-answer-${index}`}
                       className="w-full px-4 xs:px-6 py-4 xs:py-5 flex items-center justify-between text-left hover:bg-sage-50/50 transition-colors min-h-touch"
                     >
                       <div className="flex items-center gap-3 xs:gap-4 pr-3 xs:pr-4">
@@ -91,7 +93,7 @@ export default function FAQ() {
                         animate={{ rotate: isOpen ? 180 : 0 }}
                         transition={{ duration: 0.3 }}
                         className={`flex-shrink-0 transition-colors duration-300 ${
-                          isOpen ? 'text-accent-500' : 'text-sage-500'
+                          isOpen ? 'text-accent-700' : 'text-sage-600'
                         }`}
                       >
                         <ChevronDown className="w-5 h-5 xs:w-6 xs:h-6" />
@@ -100,6 +102,7 @@ export default function FAQ() {
                     <AnimatePresence>
                       {isOpen && (
                         <motion.div
+                          id={`faq-answer-${index}`}
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: 'auto', opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}

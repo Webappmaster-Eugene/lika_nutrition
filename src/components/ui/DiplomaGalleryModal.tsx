@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
+import { useDialogFocus } from '@/lib/hooks/useDialogFocus'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
@@ -71,6 +72,9 @@ export function DiplomaGalleryModal({ isOpen, onClose }: DiplomaGalleryModalProp
     return () => window.removeEventListener('keydown', handleKey)
   }, [isOpen, onClose, goNext, goPrev])
 
+  const dialogRef = useRef<HTMLDivElement>(null)
+  useDialogFocus(isOpen, dialogRef)
+
   if (!isOpen) return null
 
   return (
@@ -88,6 +92,11 @@ export function DiplomaGalleryModal({ isOpen, onClose }: DiplomaGalleryModalProp
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.8, opacity: 0 }}
           onClick={(e) => e.stopPropagation()}
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Дипломы и сертификаты"
+          tabIndex={-1}
         >
           <button
             onClick={onClose}

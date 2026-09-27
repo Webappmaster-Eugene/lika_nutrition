@@ -33,7 +33,7 @@ export default function BlogCard({ post }: BlogCardProps) {
             {post.excerpt}
           </p>
         )}
-        <div className="flex flex-wrap items-center gap-3 text-xs xs:text-sm text-sage-500">
+        <div className="flex flex-wrap items-center gap-3 text-xs xs:text-sm text-sage-600">
           {post.date && (
             <div className="flex items-center gap-1">
               <Calendar size={14} />

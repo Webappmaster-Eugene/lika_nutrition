@@ -1,19 +1,27 @@
 import type { Metadata } from 'next'
+import { buildPageMetadata } from '@/lib/utils/metadata'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
+import StructuredData from '@/components/seo/StructuredData'
+import { getBreadcrumbListStructuredData } from '@/lib/utils/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Публичная оферта',
   description: 'Публичная оферта на оказание информационно-консультационных услуг в области нутрициологии. Нутрициолог Лика Надточеева.',
-  alternates: {
-    canonical: 'https://likanutrition.ru/offer/',
-  },
-}
+  path: '/offer/',
+})
 
 export default function OfferPage() {
+  const breadcrumbData = getBreadcrumbListStructuredData([
+    { name: 'Главная', url: '/' },
+    { name: 'Публичная оферта' },
+  ])
+
   return (
+    <>
+      <StructuredData data={breadcrumbData} />
     <div className="min-h-screen bg-gradient-to-br from-beige-50 via-white to-sage-50">
-      <div className="container mx-auto py-12 xs:py-16 sm:py-20 md:py-24">
+      <div className="container mx-auto pt-28 pb-12 xs:pt-36 xs:pb-16 sm:pt-40 sm:pb-20 md:pb-24">
         <div className="max-w-3xl mx-auto">
           {/* Кнопка назад */}
           <Link
@@ -28,10 +36,10 @@ export default function OfferPage() {
           <h1 className="font-serif text-3xl xs:text-4xl sm:text-5xl font-bold text-sage-900 mb-4">
             Публичная оферта
           </h1>
-          <p className="text-sage-500 mb-2 text-sm xs:text-base">
+          <p className="text-sage-600 mb-2 text-sm xs:text-base">
             на оказание информационно-консультационных услуг
           </p>
-          <p className="text-sage-500 mb-10 text-sm xs:text-base">
+          <p className="text-sage-600 mb-10 text-sm xs:text-base">
             Последнее обновление: 17 апреля 2026 г.
           </p>
 
@@ -414,5 +422,6 @@ export default function OfferPage() {
         </div>
       </div>
     </div>
+    </>
   )
 }

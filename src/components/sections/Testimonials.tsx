@@ -8,8 +8,6 @@ import { BotanicalDecoration } from '@/components/ui/BotanicalDecoration'
 import { testimonials } from '@/lib/content/testimonials'
 import Image from 'next/image'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import StructuredData from '@/components/seo/StructuredData'
-import { getAggregateRatingStructuredData } from '@/lib/utils/seo'
 
 const AUTOPLAY_INTERVAL = 5000
 const SWIPE_THRESHOLD = 50
@@ -54,8 +52,6 @@ export default function Testimonials() {
     [goNext, goPrev],
   )
 
-  const aggregateRating = getAggregateRatingStructuredData(5, testimonials.length)
-
   const slideVariants = {
     enter: (dir: number) => ({
       x: dir > 0 ? 300 : -300,
@@ -73,7 +69,6 @@ export default function Testimonials() {
 
   return (
     <>
-      <StructuredData data={aggregateRating} />
       <AnimatedSection
         id="testimonials"
         className="py-12 xs:py-16 sm:py-20 md:py-24 bg-sage-50/50 overflow-x-hidden relative"
@@ -182,7 +177,7 @@ export default function Testimonials() {
                   ))}
                 </div>
 
-                <p className="text-center text-sm text-sage-500 mt-4">
+                <p className="text-center text-sm text-sage-600 mt-4">
                   Фрагменты отзывов. Личность клиентов не раскрывается.
                 </p>
               </div>

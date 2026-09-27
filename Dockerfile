@@ -34,6 +34,7 @@ COPY --from=builder /app/out /usr/share/nginx/html
 
 # Копирование конфигурации nginx
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY nginx-security-headers.conf /etc/nginx/snippets/security-headers.conf
 
 # Создание директории для логов
 RUN mkdir -p /var/log/nginx

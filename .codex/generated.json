@@ -10,7 +10,7 @@
   ".codex/agents/rev-security.toml": "f562d8f21e7a047d3c2ccc3d182318f3bb1fb7cacf2afae4f6d3be5ffe7e1740",
   ".codex/agents/rev-seo.toml": "3b0166bcb0bac54ac5f99bd725ad9e1d01259008a98e383744591b2acc6929dd",
   ".codex/agents/rev-ui.toml": "9e1ec5cda8b74d54933b26919dcecf5dfc954e1d3b82dacec87750ce92eee432",
-  ".codex/context/CLAUDE.md": "7ff2f2e3933273fe518cad0dea6f95024547b55bb3130ffbe280cf80437c78f5",
+  ".codex/context/CLAUDE.md": "50f0b5f5df3c4171ea8a7abc1d0ca5ae4c75b4bd49430283d056e18a0ecef19f",
   ".codex/context/lika/agents/check-runner.md": "b8682b6e0554339777bd3b5f98ce0a29fd9bae2b08ba1359d8e4e3acf9fd317a",
   ".codex/context/lika/agents/code-cartographer.md": "983cf84f674714ae436bba80ed83ff809350e77b609a7d87952fc524ea6b7b9c",
   ".codex/context/lika/agents/explorer.md": "98d64c4cafd97d745614fa4ba5a230231c88c3a709e20bc7a8a5a26b0c37f81c",

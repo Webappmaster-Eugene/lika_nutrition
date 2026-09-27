@@ -61,11 +61,15 @@ confidence и сценария сбоя.
   слэшем на конце и ссылка в навигации. JSON-LD не должен противоречить тексту.
 - Тексты, цены и услуги живут в `src/lib/content/`, а не внутри компонентов.
   Статья блога — Markdown с frontmatter `title`, `excerpt`, `date`, `image`, `tags`.
-- Автотестов в проекте нет: это не «проверки пройдены», а отсутствующая
-  проверка. Сквозная проверка одна — `npm run build`, она проходит по всем
-  страницам и падает на сломанном экспорте. Визуальные изменения смотри в браузере.
+- Автотесты описаны в `docs/TESTING.md`: `npm test` (контент и юнит, без
+  сборки), `test:build` + `test:integration:build` (проверки `out/`), `test:serve` +
+  `test:integration:nginx` (продовый nginx на :8090), `test:e2e:docker` (e2e, формы с
+  замоканным Telegram, axe), `test:visual` (скриншоты 375/1440 в образе Playwright;
+  эталоны только через `test:visual:update`). `test:all` — всё подряд, как CI.
+  Тест с пометкой «ДЕФЕКТ» (`it.fails`/`test.fail`) фиксирует реальный баг — после
+  исправления бага пометку снимают.
 - После изменений выполни self-review и относящиеся проверки: `npm run lint`,
-  `npm run typecheck`, `npm run build`. Сборка секретов не требует; но
+  `npm run typecheck`, `npm test`, `npm run build`. Сборка секретов не требует; но
   `NEXT_PUBLIC_SITE_URL` влияет на `sitemap.xml`, `robots.txt` и canonical —
   проверяешь их, задавай переменную явно.
 - `npm run codex:verify` запускает полный локальный набор: тесты harness, lint,

@@ -21,7 +21,7 @@ export function SectionHeading({ title, subtitle, className = '' }: SectionHeadi
         {title}
       </h2>
       {subtitle && (
-        <p className="text-base xs:text-lg text-sage-600 max-w-3xl mx-auto">
+        <p className="text-base xs:text-lg text-sage-700 max-w-3xl mx-auto">
           {subtitle}
         </p>
       )}

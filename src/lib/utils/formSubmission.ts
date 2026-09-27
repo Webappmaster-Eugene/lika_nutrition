@@ -1,14 +1,21 @@
 import { ContactFormData, ConsultationFormData } from '@/types/forms'
-import { validateForm } from './formValidation'
+import { FormValidationError, validateForm } from './formValidation'
+
+interface TelegramWindow extends Window {
+  __TELEGRAM_BOT_TOKEN__?: string
+  __TELEGRAM_CHAT_ID__?: string
+}
+
+/** Сообщение уходит с parse_mode: HTML - без экранирования «Анна <3» Telegram отклонит, заявка потеряется */
+export function escapeTelegramHtml(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+}
 
 async function sendToTelegram(message: string): Promise<void> {
   // В клиентском коде используем NEXT_PUBLIC_ префикс
-  const botToken = typeof window !== 'undefined' 
-    ? (window as any).__TELEGRAM_BOT_TOKEN__ || process.env.NEXT_PUBLIC_TELEGRAM_BOT_TOKEN
-    : process.env.NEXT_PUBLIC_TELEGRAM_BOT_TOKEN
-  const chatId = typeof window !== 'undefined'
-    ? (window as any).__TELEGRAM_CHAT_ID__ || process.env.NEXT_PUBLIC_TELEGRAM_CHAT_ID
-    : process.env.NEXT_PUBLIC_TELEGRAM_CHAT_ID
+  const w = typeof window !== 'undefined' ? (window as TelegramWindow) : undefined
+  const botToken = w?.__TELEGRAM_BOT_TOKEN__ || process.env.NEXT_PUBLIC_TELEGRAM_BOT_TOKEN
+  const chatId = w?.__TELEGRAM_CHAT_ID__ || process.env.NEXT_PUBLIC_TELEGRAM_CHAT_ID
 
   if (!botToken || !chatId) {
     // Если нет токена, используем mailto как fallback
@@ -35,7 +42,14 @@ async function sendToTelegram(message: string): Promise<void> {
   }
 }
 
-function formatConsultationMessage(data: ConsultationFormData): string {
+function escapeFields<T extends object>(data: T): T {
+  return Object.fromEntries(
+    Object.entries(data).map(([k, v]) => [k, typeof v === 'string' ? escapeTelegramHtml(v) : v]),
+  ) as T
+}
+
+function formatConsultationMessage(raw: ConsultationFormData): string {
+  const data = escapeFields(raw)
   return `
 🎯 <b>Новая заявка на консультацию</b>
 
@@ -47,7 +61,8 @@ ${data.service ? `📋 <b>Услуга:</b> ${data.service}` : ''}
   `.trim()
 }
 
-function formatContactMessage(data: ContactFormData): string {
+function formatContactMessage(raw: ContactFormData): string {
+  const data = escapeFields(raw)
   return `
 📨 <b>Новое сообщение с сайта</b>
 
@@ -63,7 +78,7 @@ export async function submitConsultationForm(data: ConsultationFormData): Promis
   // Валидация
   const validation = validateForm(data)
   if (!validation.isValid) {
-    throw new Error(Object.values(validation.errors).join(', '))
+    throw new FormValidationError(validation.errors)
   }
 
   try {
@@ -80,7 +95,7 @@ export async function submitContactForm(data: ContactFormData): Promise<void> {
   // Валидация
   const validation = validateForm({ ...data, message: data.message || '' })
   if (!validation.isValid) {
-    throw new Error(Object.values(validation.errors).join(', '))
+    throw new FormValidationError(validation.errors)
   }
 
   try {

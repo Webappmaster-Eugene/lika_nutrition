@@ -74,19 +74,19 @@ export default function Services() {
                       <h3 className="text-base xs:text-lg font-bold text-sage-900 mb-1 font-serif">
                         {service.title}
                       </h3>
-                      <p className="text-2xl xs:text-3xl font-bold text-accent-500 font-serif mb-3">
+                      <p className="text-2xl xs:text-3xl font-bold text-accent-700 font-serif mb-3">
                         {service.price}
                       </p>
 
                       <div className="space-y-3 mb-5 flex-1">
                         <div>
-                          <p className="text-xs font-bold text-accent-500 uppercase tracking-wider mb-1">Для кого:</p>
+                          <p className="text-xs font-bold text-accent-700 uppercase tracking-wider mb-1">Для кого:</p>
                           <p className="text-sm text-sage-700 leading-relaxed">
                             {service.targetAudience}
                           </p>
                         </div>
                         <div>
-                          <p className="text-xs font-bold text-accent-500 uppercase tracking-wider mb-1">Фишка:</p>
+                          <p className="text-xs font-bold text-accent-700 uppercase tracking-wider mb-1">Фишка:</p>
                           <p className="text-sm text-sage-700 leading-relaxed">
                             {service.highlight}
                           </p>

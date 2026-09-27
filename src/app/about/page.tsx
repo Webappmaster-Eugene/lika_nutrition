@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { buildPageMetadata } from '@/lib/utils/metadata'
 import Link from 'next/link'
 import Image from 'next/image'
 import {
@@ -18,10 +19,15 @@ import {
   getBreadcrumbListStructuredData,
 } from '@/lib/utils/seo'
 
-export const metadata: Metadata = {
-  title: 'Обо мне — Нутрициолог Лика Надточеева',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Обо мне',
   description:
     'Лика Надточеева — превентивный нутрициолог, health-coach и специалист по образу жизни. Моя история, образование и подход к работе.',
+  path: '/about/',
+  socialTitle: 'Обо мне — Нутрициолог Лика Надточеева',
+  socialDescription:
+    'Мой путь от личных проблем со здоровьем к профессии нутрициолога. История, образование и подход к работе.',
+  image: { url: '/images/photos/photo-2.jpg', width: 1200, height: 1600, alt: 'Нутрициолог Лика Надточеева' },
   keywords: [
     'превентивный нутрициолог',
     'нутрициолог онлайн',
@@ -29,17 +35,7 @@ export const metadata: Metadata = {
     'нутрициолог health coach',
     'нутрициолог консультант',
   ],
-  alternates: {
-    canonical: 'https://likanutrition.ru/about/',
-  },
-  openGraph: {
-    title: 'Обо мне — Нутрициолог Лика Надточеева',
-    description:
-      'Мой путь от личных проблем со здоровьем к профессии нутрициолога. История, образование и подход к работе.',
-    url: 'https://likanutrition.ru/about/',
-    images: [{ url: 'https://likanutrition.ru/images/photos/photo-2.jpg' }],
-  },
-}
+})
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   AlertCircle,
@@ -63,7 +59,7 @@ export default function AboutPage() {
       <StructuredData data={breadcrumbData} />
       <StructuredData data={personData} />
 
-      <div className="container mx-auto py-12 xs:py-16 sm:py-20 md:py-24">
+      <div className="container mx-auto pt-28 pb-12 xs:pt-36 xs:pb-16 sm:pt-40 sm:pb-20 md:pb-24">
         <div className="max-w-4xl mx-auto">
           {/* Навигация */}
           <Link
@@ -80,7 +76,7 @@ export default function AboutPage() {
               <h1 className="font-serif text-3xl xs:text-4xl sm:text-5xl font-bold text-sage-900 mb-4">
                 {aboutContent.name}
               </h1>
-              <p className="text-accent-500 font-semibold text-lg xs:text-xl mb-4">
+              <p className="text-accent-700 font-semibold text-lg xs:text-xl mb-4">
                 {aboutContent.title}
               </p>
               <p className="text-sage-700 text-sm xs:text-base leading-relaxed whitespace-pre-line">

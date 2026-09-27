@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
+import { useDialogFocus } from '@/lib/hooks/useDialogFocus'
 import { X } from 'lucide-react'
 
 interface ModalProps {
@@ -22,6 +23,9 @@ export default function Modal({ isOpen, onClose, title, children }: ModalProps) 
     }
   }, [isOpen])
 
+  const dialogRef = useRef<HTMLDivElement>(null)
+  useDialogFocus(isOpen, dialogRef)
+
   if (!isOpen) return null
 
   return (
@@ -32,10 +36,15 @@ export default function Modal({ isOpen, onClose, title, children }: ModalProps) 
       <div
         className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto relative border border-beige-200"
         onClick={(e) => e.stopPropagation()}
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        {...(title ? { 'aria-labelledby': 'modal-title' } : {})}
+        tabIndex={-1}
       >
         {title && (
           <div className="flex items-center justify-between p-6 border-b border-beige-200">
-            <h2 className="text-2xl font-bold font-serif text-sage-900">{title}</h2>
+            <h2 id="modal-title" className="text-2xl font-bold font-serif text-sage-900">{title}</h2>
             <button
               onClick={onClose}
               className="p-2 hover:bg-sage-50 rounded-full transition-colors"

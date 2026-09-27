@@ -110,19 +110,6 @@ export interface StructuredDataReview {
   datePublished?: string
 }
 
-export interface StructuredDataAggregateRating {
-  '@context': string
-  '@type': string
-  itemReviewed: {
-    '@type': string
-    name: string
-  }
-  ratingValue: number
-  reviewCount: number
-  bestRating: number
-  worstRating: number
-}
-
 export interface StructuredDataBreadcrumbList {
   '@context': string
   '@type': string
@@ -140,14 +127,6 @@ export interface StructuredDataWebSite {
   name: string
   url: string
   description: string
-  potentialAction?: {
-    '@type': string
-    target: {
-      '@type': string
-      urlTemplate: string
-    }
-    'query-input': string
-  }
 }
 
 export function getOrganizationStructuredData(): StructuredDataOrganization {
@@ -265,11 +244,16 @@ export function getFAQPageStructuredData(
   }
 }
 
+/** Цена из контента («3 500 ₽») → число для schema.org Offer */
+export function parsePriceRub(price: string): string {
+  return price.replace(/\D/g, '')
+}
+
 export function getServiceStructuredDataExtended(
   serviceName: string,
   description: string,
   price?: string
-): StructuredDataService & { offers?: { '@type': string; price: string } } {
+): StructuredDataService & { offers?: { '@type': string; price: string; priceCurrency: string } } {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -283,7 +267,7 @@ export function getServiceStructuredDataExtended(
       name: siteConfig.business.areaServed,
     },
     description,
-    ...(price && { offers: { '@type': 'Offer', price } }),
+    ...(price && { offers: { '@type': 'Offer', price: parsePriceRub(price), priceCurrency: 'RUB' } }),
   }
 }
 
@@ -311,24 +295,6 @@ export function getReviewStructuredData(
     },
     ...(reviewBody && { reviewBody }),
     ...(datePublished && { datePublished }),
-  }
-}
-
-export function getAggregateRatingStructuredData(
-  ratingValue: number,
-  reviewCount: number
-): StructuredDataAggregateRating {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'AggregateRating',
-    itemReviewed: {
-      '@type': 'Service',
-      name: siteConfig.business.name,
-    },
-    ratingValue,
-    reviewCount,
-    bestRating: 5,
-    worstRating: 1,
   }
 }
 
@@ -369,14 +335,6 @@ export function getWebSiteStructuredData(): StructuredDataWebSite {
     name: siteConfig.name,
     url: siteConfig.url,
     description: siteConfig.description,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${siteConfig.url}/?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
   }
 }
 

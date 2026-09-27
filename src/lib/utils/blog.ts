@@ -66,8 +66,13 @@ export function getPostBySlug(slug: string): BlogPost | null {
   }
 }
 
+/** h1 статьи выводит страница из frontmatter title - начальный «# …» из markdown дал бы второй h1 */
+export function stripLeadingH1(content: string): string {
+  return content.replace(/^\s*#\s+[^\n]*\n+/, '')
+}
+
 export async function getPostContentHtml(content: string): Promise<string> {
-  const processedContent = await remark().use(html).process(content)
+  const processedContent = await remark().use(html).process(stripLeadingH1(content))
   return processedContent.toString()
 }
 

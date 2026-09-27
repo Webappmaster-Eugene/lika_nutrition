@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { buildPageMetadata } from '@/lib/utils/metadata'
 import Link from 'next/link'
 import { ArrowLeft, Check, X } from 'lucide-react'
 import { services } from '@/lib/content/services'
@@ -10,10 +11,13 @@ import {
   getBreadcrumbListStructuredData,
 } from '@/lib/utils/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Услуги нутрициолога — Консультации и программы питания',
   description:
     'Услуги превентивного нутрициолога Лики Надточеевой: индивидуальные консультации, программы питания, сопровождение. Цены от 3 500 ₽. Онлайн по всей России.',
+  path: '/services/',
+  socialTitle: 'Услуги нутрициолога Лики Надточеевой',
+  socialDescription: 'Индивидуальные консультации, программы питания и сопровождение. Онлайн по всей России.',
   keywords: [
     'консультация нутрициолога',
     'программа питания',
@@ -22,16 +26,7 @@ export const metadata: Metadata = {
     'сопровождение нутрициолога',
     'нутрициолог онлайн',
   ],
-  alternates: {
-    canonical: 'https://likanutrition.ru/services/',
-  },
-  openGraph: {
-    title: 'Услуги нутрициолога Лики Надточеевой',
-    description:
-      'Индивидуальные консультации, программы питания и сопровождение. Онлайн по всей России.',
-    url: 'https://likanutrition.ru/services/',
-  },
-}
+})
 
 export default function ServicesPage() {
   const breadcrumbData = getBreadcrumbListStructuredData([
@@ -40,7 +35,7 @@ export default function ServicesPage() {
   ])
 
   const servicesData = services.map((s) =>
-    getServiceStructuredDataExtended(s.title, s.description, s.price.replace(/\s/g, '').replace('₽', ''))
+    getServiceStructuredDataExtended(s.title, s.description, s.price)
   )
 
   return (
@@ -50,7 +45,7 @@ export default function ServicesPage() {
         <StructuredData key={i} data={sd} />
       ))}
 
-      <div className="container mx-auto py-12 xs:py-16 sm:py-20 md:py-24">
+      <div className="container mx-auto pt-28 pb-12 xs:pt-36 xs:pb-16 sm:pt-40 sm:pb-20 md:pb-24">
         <div className="max-w-5xl mx-auto">
           {/* Навигация */}
           <Link
@@ -90,12 +85,12 @@ export default function ServicesPage() {
                 <h2 className="font-serif text-lg xs:text-xl font-bold text-sage-900 mb-2">
                   {service.title}
                 </h2>
-                <p className="text-accent-500 font-bold text-xl xs:text-2xl mb-4">
+                <p className="text-accent-700 font-bold text-xl xs:text-2xl mb-4">
                   {service.price}
                 </p>
                 <div className="space-y-3 flex-1">
                   <div>
-                    <p className="text-sage-500 text-xs font-semibold uppercase tracking-wider mb-1">
+                    <p className="text-sage-600 text-xs font-semibold uppercase tracking-wider mb-1">
                       Для кого:
                     </p>
                     <p className="text-sage-700 text-sm xs:text-base leading-relaxed">
@@ -103,7 +98,7 @@ export default function ServicesPage() {
                     </p>
                   </div>
                   <div>
-                    <p className="text-sage-500 text-xs font-semibold uppercase tracking-wider mb-1">
+                    <p className="text-sage-600 text-xs font-semibold uppercase tracking-wider mb-1">
                       Фишка:
                     </p>
                     <p className="text-sage-700 text-sm xs:text-base leading-relaxed">
@@ -126,7 +121,7 @@ export default function ServicesPage() {
             <h2 className="font-serif text-2xl xs:text-3xl font-bold text-sage-900 mb-6 xs:mb-8">
               Сравнение пакетов
             </h2>
-            <div className="overflow-x-auto -mx-4 px-4">
+            <div className="overflow-x-auto -mx-4 px-4" tabIndex={0} role="region" aria-label="Сравнение форматов работы">
               <table className="w-full min-w-[800px] text-sm">
                 <thead>
                   <tr className="border-b-2 border-sage-200">
@@ -139,7 +134,7 @@ export default function ServicesPage() {
                         className="py-3 px-2 text-center text-sage-800 font-medium text-xs leading-tight"
                       >
                         <div>{col.label}</div>
-                        <div className="text-accent-500 font-bold mt-1">{col.price}</div>
+                        <div className="text-accent-700 font-bold mt-1">{col.price}</div>
                       </th>
                     ))}
                   </tr>

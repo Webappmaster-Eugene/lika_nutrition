@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Button from '@/components/ui/Button'
 import FormField from './FormField'
 import { submitContactForm } from '@/lib/utils/formSubmission'
+import { FormValidationError } from '@/lib/utils/formValidation'
 import { CheckCircle2, XCircle, Loader2 } from 'lucide-react'
 
 export default function ContactForm() {
@@ -17,6 +18,7 @@ export default function ContactForm() {
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
+  const [validationMessage, setValidationMessage] = useState('')
   const [privacyAccepted, setPrivacyAccepted] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -25,13 +27,16 @@ export default function ContactForm() {
 
     setIsSubmitting(true)
     setSubmitStatus('idle')
+    setValidationMessage('')
 
     try {
       await submitContactForm(formData)
       setSubmitStatus('success')
       setFormData({ name: '', phone: '', email: '', message: '' })
       setPrivacyAccepted(false)
-    } catch {
+    } catch (error) {
+      // Ошибка валидации называет поле; сетевая и ошибка Telegram - общий текст ниже
+      setValidationMessage(error instanceof FormValidationError ? error.message : '')
       setSubmitStatus('error')
     } finally {
       setIsSubmitting(false)
@@ -126,7 +131,9 @@ export default function ContactForm() {
                   Произошла ошибка
                 </p>
                 <p className="text-sm text-red-700">
-                  Пожалуйста, попробуйте ещё раз или свяжитесь со мной напрямую через Telegram.
+                  {validationMessage
+                    ? `${validationMessage}.`
+                    : 'Пожалуйста, попробуйте ещё раз или свяжитесь со мной напрямую через Telegram.'}
                 </p>
               </div>
             </motion.div>
@@ -136,7 +143,6 @@ export default function ContactForm() {
 
       <motion.div
         whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
       >
         <Button
           type="submit"

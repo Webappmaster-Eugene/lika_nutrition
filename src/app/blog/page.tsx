@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { buildPageMetadata } from '@/lib/utils/metadata'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import { getAllPosts } from '@/lib/utils/blog'
@@ -6,10 +7,13 @@ import BlogCard from '@/components/blog/BlogCard'
 import StructuredData from '@/components/seo/StructuredData'
 import { getBreadcrumbListStructuredData } from '@/lib/utils/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Блог о нутрициологии и здоровом питании',
   description:
     'Статьи нутрициолога Лики Надточеевой о здоровом питании, восстановлении энергии, работе ЖКТ, дефицитах витаминов и микроэлементов.',
+  path: '/blog/',
+  socialTitle: 'Блог нутрициолога Лики Надточеевой',
+  socialDescription: 'Полезные статьи о нутрициологии, питании и здоровом образе жизни.',
   keywords: [
     'блог нутрициолога',
     'статьи о питании',
@@ -18,15 +22,7 @@ export const metadata: Metadata = {
     'дефициты витаминов',
     'хроническая усталость',
   ],
-  alternates: {
-    canonical: 'https://likanutrition.ru/blog/',
-  },
-  openGraph: {
-    title: 'Блог нутрициолога Лики Надточеевой',
-    description: 'Полезные статьи о нутрициологии, питании и здоровом образе жизни.',
-    url: 'https://likanutrition.ru/blog/',
-  },
-}
+})
 
 export default function BlogPage() {
   const posts = getAllPosts()
@@ -40,7 +36,7 @@ export default function BlogPage() {
     <div className="min-h-screen bg-gradient-to-br from-beige-50 via-white to-sage-50">
       <StructuredData data={breadcrumbData} />
 
-      <div className="container mx-auto py-12 xs:py-16 sm:py-20 md:py-24">
+      <div className="container mx-auto pt-28 pb-12 xs:pt-36 xs:pb-16 sm:pt-40 sm:pb-20 md:pb-24">
         <div className="max-w-5xl mx-auto">
           {/* Навигация */}
           <Link
@@ -69,7 +65,7 @@ export default function BlogPage() {
             </div>
           ) : (
             <div className="text-center py-16 xs:py-20">
-              <p className="text-sage-500 text-lg xs:text-xl">
+              <p className="text-sage-600 text-lg xs:text-xl">
                 Скоро здесь появятся статьи о нутрициологии и здоровом питании.
               </p>
             </div>

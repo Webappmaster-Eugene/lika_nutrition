@@ -7,11 +7,13 @@ import SmoothScrollLink from '@/components/ui/SmoothScrollLink'
 import SocialLinks from '@/components/ui/SocialLinks'
 import { Menu, X } from 'lucide-react'
 
+// Секции главной - с путём «/»: шапка есть на всех страницах, а секции только на главной
 const navItems = [
-  { href: '#about', label: 'Обо мне' },
-  { href: '#services', label: 'Услуги' },
-  { href: '#testimonials', label: 'Отзывы' },
-  { href: '#faq', label: 'FAQ' },
+  { href: '/#about', label: 'Обо мне' },
+  { href: '/#services', label: 'Услуги' },
+  { href: '/#testimonials', label: 'Отзывы' },
+  { href: '/#faq', label: 'FAQ' },
+  { href: '/blog/', label: 'Блог' },
 ]
 
 export default function Header() {
@@ -39,7 +41,7 @@ export default function Header() {
       <div className="container mx-auto py-3 xs:py-4">
         <div className="flex items-center justify-between">
           <SmoothScrollLink
-            href="#hero"
+            href="/"
             className="flex items-center gap-2 hover:opacity-80 transition-opacity"
           >
             <Image
@@ -72,6 +74,8 @@ export default function Header() {
             className="md:hidden p-2 xs:p-2.5 min-h-touch min-w-touch text-sage-800 flex items-center justify-center"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Меню"
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-menu"
           >
             {isMobileMenuOpen ? <X size={20} className="xs:w-6 xs:h-6" /> : <Menu size={20} className="xs:w-6 xs:h-6" />}
           </button>
@@ -81,6 +85,7 @@ export default function Header() {
         <AnimatePresence>
           {isMobileMenuOpen && (
             <motion.div
+              id="mobile-menu"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}

@@ -39,7 +39,7 @@ export default function FormField({
         }`}
       >
         {label}
-        {required && <span className="text-accent-500 ml-1">*</span>}
+        {required && <span className="text-accent-700 ml-1">*</span>}
       </label>
       {type === 'textarea' ? (
         <textarea

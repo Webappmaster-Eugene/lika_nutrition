@@ -51,3 +51,12 @@ info
 .codex
 .agents
 .claude
+
+# Тесты и их артефакты (не нужны в образе)
+tests
+vitest.config.ts
+playwright.config.ts
+playwright-report
+test-results
+lighthouse-report
+.github

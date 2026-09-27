@@ -11,11 +11,14 @@ import StructuredData from '@/components/seo/StructuredData'
 import Breadcrumbs from '@/components/seo/Breadcrumbs'
 import { getBreadcrumbListStructuredData } from '@/lib/utils/seo'
 import type { Metadata } from 'next'
+import { buildPageMetadata } from '@/lib/utils/metadata'
 import { META_DESCRIPTION_SHORT } from '@/lib/constants/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Превентивный нутрициолог Лика Надточеева | Восстановление энергии и ЖКТ',
+  absoluteTitle: true,
   description: META_DESCRIPTION_SHORT,
+  path: '/',
   keywords: [
     'превентивный нутрициолог',
     'нутрициолог онлайн',
@@ -41,10 +44,7 @@ export const metadata: Metadata = {
     'повышение энергии',
     'нормализация веса',
   ],
-  alternates: {
-    canonical: 'https://likanutrition.ru',
-  },
-}
+})
 
 export default function HomePage() {
   const breadcrumbItems = [

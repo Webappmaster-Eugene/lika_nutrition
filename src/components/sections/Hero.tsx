@@ -33,36 +33,35 @@ export default function Hero() {
         <motion.svg style={{ y: y2 }} className="absolute bottom-20 left-10 w-48 h-48 opacity-[0.05] text-sage-600" viewBox="0 0 200 200" fill="currentColor">
           <path d="M60 100 Q80 60 120 50 Q110 80 130 110 Q100 100 80 120 Q70 110 60 100Z" />
         </motion.svg>
-        <motion.svg style={{ y: y3 }} className="absolute top-1/3 left-1/4 w-32 h-32 opacity-[0.04] text-sage-500" viewBox="0 0 200 200" fill="currentColor">
+        <motion.svg style={{ y: y3 }} className="absolute top-1/3 left-1/4 w-32 h-32 opacity-[0.04] text-sage-600" viewBox="0 0 200 200" fill="currentColor">
           <path d="M100 30 Q120 70 150 90 Q120 95 100 130 Q80 95 50 90 Q80 70 100 30Z" />
         </motion.svg>
       </div>
 
-      <motion.div className="container mx-auto overflow-x-hidden py-6 xs:py-10 sm:py-16 relative z-10">
+      <motion.div className="container mx-auto overflow-x-hidden py-6 xs:py-10 sm:pt-16 sm:pb-28 relative z-10">
         <div className="max-w-3xl mx-auto w-full">
 
           <div>
             <h1 className="sr-only">Нутрициолог Лика Надточеева — Восстановление энергии, нормализация ЖКТ, здоровый вес без диет</h1>
 
-            {/* Заголовок */}
-            <motion.div
+            {/* Слоган: визуально главный, но h1 страницы - один, sr-only выше */}
+            <motion.p
               className="font-serif text-3xl xs:text-4xl sm:text-5xl lg:text-6xl font-bold text-sage-900 mb-4 xs:mb-6 leading-tight text-center tracking-wide"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              role="heading"
-              aria-level={1}
             >
               СНАЧАЛА РЕСУРС
               <br />
               ПОТОМ КРАСИВОЕ ТЕЛО
-            </motion.div>
+            </motion.p>
 
-            {/* Фото с декоративной рамкой и свечением */}
+            {/* Фото с декоративной рамкой и свечением. Фото - LCP: без стартовой прозрачности,
+                иначе оно невидимо до загрузки JS (Framer Motion рендерит opacity: 0 в HTML) */}
             <motion.div
               className="relative w-full max-w-xs xs:max-w-sm sm:max-w-md mx-auto mb-4 xs:mb-6"
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
+              initial={{ scale: 0.95 }}
+              animate={{ scale: 1 }}
               transition={{ duration: 0.7, delay: 0.3 }}
             >
               {/* Мягкое свечение за фото */}
@@ -131,7 +130,6 @@ export default function Hero() {
               <motion.div
                 className="inline-block"
                 whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.97 }}
               >
                 <SmoothScrollLink
                   href="#contact"
@@ -151,7 +149,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: [0, 8, 0] }}
           transition={{ opacity: { delay: 0.8, duration: 0.5 }, y: { duration: 2, repeat: Infinity, ease: 'easeInOut', delay: 0.8 } }}
         >
-          <SmoothScrollLink href="#about" className="text-sage-500 hover:text-sage-600 min-h-touch min-w-touch flex items-center justify-center">
+          <SmoothScrollLink href="#about" ariaLabel="К разделу «Обо мне»" className="text-sage-600 hover:text-sage-600 min-h-touch min-w-touch flex items-center justify-center">
             <ArrowDown className="w-6 h-6 xs:w-8 xs:h-8" />
           </SmoothScrollLink>
         </motion.div>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { buildPageMetadata } from '@/lib/utils/metadata'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowLeft, Calendar, Tag } from 'lucide-react'
@@ -25,21 +26,13 @@ export function generateMetadata({ params }: BlogPostPageProps): Metadata {
     return { title: 'Статья не найдена' }
   }
 
-  return {
+  return buildPageMetadata({
     title: post.title,
     description: post.excerpt,
-    alternates: {
-      canonical: `https://likanutrition.ru/blog/${post.slug}/`,
-    },
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      url: `https://likanutrition.ru/blog/${post.slug}/`,
-      type: 'article',
-      publishedTime: post.date,
-      ...(post.image && { images: [{ url: `https://likanutrition.ru${post.image}` }] }),
-    },
-  }
+    path: `/blog/${post.slug}/`,
+    article: { publishedTime: post.date },
+    ...(post.image && { image: { url: post.image, alt: post.title } }),
+  })
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
@@ -74,11 +67,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <StructuredData data={breadcrumbData} />
       <StructuredData data={articleData} />
 
-      <div className="container mx-auto py-12 xs:py-16 sm:py-20 md:py-24">
+      <div className="container mx-auto pt-28 pb-12 xs:pt-36 xs:pb-16 sm:pt-40 sm:pb-20 md:pb-24">
         <div className="max-w-3xl mx-auto">
           {/* Навигация */}
           <Link
-            href="/blog"
+            href="/blog/"
             className="inline-flex items-center gap-2 text-sage-600 hover:text-sage-800 transition-colors mb-8 text-sm xs:text-base"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -91,7 +84,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </h1>
 
           {/* Мета */}
-          <div className="flex flex-wrap items-center gap-4 text-sage-500 text-sm xs:text-base mb-8">
+          <div className="flex flex-wrap items-center gap-4 text-sage-600 text-sm xs:text-base mb-8">
             <div className="flex items-center gap-1.5">
               <Calendar className="w-4 h-4" />
               <time dateTime={post.date}>{formattedDate}</time>
@@ -140,12 +133,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <p className="font-serif font-semibold text-sage-900 text-base xs:text-lg">
                   Лика Надточеева
                 </p>
-                <p className="text-sage-500 text-sm xs:text-base">
+                <p className="text-sage-600 text-sm xs:text-base">
                   Превентивный нутрициолог, health-coach
                 </p>
                 <Link
                   href="/about"
-                  className="text-accent-500 hover:text-accent-600 text-sm font-medium"
+                  className="text-accent-700 hover:text-accent-800 text-sm font-medium"
                 >
                   Подробнее обо мне &rarr;
                 </Link>
@@ -156,7 +149,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           {/* Навигация */}
           <div className="mt-12 pt-8 border-t border-sage-200 flex flex-col sm:flex-row gap-4">
             <Link
-              href="/blog"
+              href="/blog/"
               className="inline-flex items-center gap-2 px-6 py-3 bg-sage-700 hover:bg-sage-600 text-white rounded-xl transition-colors text-sm xs:text-base font-medium"
             >
               <ArrowLeft className="w-4 h-4" />

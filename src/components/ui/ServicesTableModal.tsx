@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
+import { useDialogFocus } from '@/lib/hooks/useDialogFocus'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Check, Minus } from 'lucide-react'
 import { serviceTableColumns, serviceTableRows } from '@/lib/content/servicesTable'
@@ -31,6 +32,9 @@ export function ServicesTableModal({ isOpen, onClose }: ServicesTableModalProps)
     return () => window.removeEventListener('keydown', handleKey)
   }, [isOpen, onClose])
 
+  const dialogRef = useRef<HTMLDivElement>(null)
+  useDialogFocus(isOpen, dialogRef)
+
   if (!isOpen) return null
 
   return (
@@ -48,11 +52,16 @@ export function ServicesTableModal({ isOpen, onClose }: ServicesTableModalProps)
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.9, opacity: 0 }}
           onClick={(e) => e.stopPropagation()}
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="services-table-title"
+          tabIndex={-1}
         >
           <div className="overflow-auto max-h-[90vh]">
           {/* Header */}
           <div className="sticky top-0 bg-white z-30 flex items-center justify-between p-4 xs:p-6 border-b border-beige-200">
-            <h2 className="text-xl xs:text-2xl font-bold text-sage-900 font-serif">
+            <h2 id="services-table-title" className="text-xl xs:text-2xl font-bold text-sage-900 font-serif">
               Таблица форматов работы
             </h2>
             <button
@@ -65,7 +74,7 @@ export function ServicesTableModal({ isOpen, onClose }: ServicesTableModalProps)
           </div>
 
           {/* Table */}
-          <div className="p-4 xs:p-6 overflow-x-auto">
+          <div className="p-4 xs:p-6 overflow-x-auto" tabIndex={0} role="region" aria-labelledby="services-table-title">
             <table className="w-full text-sm border-collapse min-w-[800px]">
               <thead>
                 <tr>
@@ -99,7 +108,7 @@ export function ServicesTableModal({ isOpen, onClose }: ServicesTableModalProps)
                       return (
                         <td key={col.key} className="p-3 text-center">
                           {value ? (
-                            <Check className="w-5 h-5 text-accent-500 mx-auto" />
+                            <Check className="w-5 h-5 text-accent-700 mx-auto" />
                           ) : (
                             <Minus className="w-5 h-5 text-beige-400 mx-auto" />
                           )}

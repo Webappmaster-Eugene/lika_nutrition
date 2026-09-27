@@ -2,8 +2,9 @@ import type { Metadata } from 'next'
 import { Inter, Playfair_Display } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/layout/Header'
-import { META_DESCRIPTION_SHORT } from '@/lib/constants/seo'
+import { META_DESCRIPTION_SHORT, siteConfig } from '@/lib/constants/seo'
 import { getStructuredDataGraph } from '@/lib/utils/seo'
+import { DEFAULT_OG_IMAGE } from '@/lib/utils/metadata'
 
 const inter = Inter({
   subsets: ['cyrillic', 'latin'],
@@ -18,7 +19,7 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://likanutrition.ru'),
+  metadataBase: new URL(siteConfig.url),
   title: {
     default: 'Превентивный нутрициолог Лика Надточеева | Восстановление энергии и ЖКТ',
     template: '%s | Нутрициолог Лика Надточеева'
@@ -52,30 +53,20 @@ export const metadata: Metadata = {
   authors: [{ name: 'Нутрициолог Лика Надточеева' }],
   creator: 'Нутрициолог Лика Надточеева',
   publisher: 'Нутрициолог Лика Надточеева',
+  // url и canonical задаёт каждая страница (buildPageMetadata): иначе 404 наследует canonical главной
   openGraph: {
     type: 'website',
     locale: 'ru_RU',
-    url: 'https://likanutrition.ru',
     siteName: 'Нутрициолог Лика Надточеева',
     title: 'Превентивный нутрициолог Лика Надточеева | Восстановление энергии и ЖКТ',
     description: META_DESCRIPTION_SHORT,
-    images: [
-      {
-        url: '/images/photos/photo-1.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Превентивный нутрициолог Лика Надточеева - Восстановление энергии и ЖКТ',
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Превентивный нутрициолог Лика Надточеева | Восстановление энергии и ЖКТ',
     description: META_DESCRIPTION_SHORT,
-    images: ['/images/photos/photo-1.jpg'],
-  },
-  alternates: {
-    canonical: 'https://likanutrition.ru',
+    images: [DEFAULT_OG_IMAGE.url],
   },
   robots: {
     index: true,

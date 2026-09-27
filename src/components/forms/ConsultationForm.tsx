@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Button from '@/components/ui/Button'
 import FormField from './FormField'
 import { submitConsultationForm } from '@/lib/utils/formSubmission'
+import { FormValidationError } from '@/lib/utils/formValidation'
 
 export default function ConsultationForm() {
   const [formData, setFormData] = useState({
@@ -15,6 +16,7 @@ export default function ConsultationForm() {
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
+  const [validationMessage, setValidationMessage] = useState('')
   const [privacyAccepted, setPrivacyAccepted] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -23,13 +25,16 @@ export default function ConsultationForm() {
 
     setIsSubmitting(true)
     setSubmitStatus('idle')
+    setValidationMessage('')
 
     try {
       await submitConsultationForm(formData)
       setSubmitStatus('success')
       setFormData({ name: '', phone: '', email: '', message: '' })
       setPrivacyAccepted(false)
-    } catch {
+    } catch (error) {
+      // Ошибка валидации называет поле; сетевая и ошибка Telegram - общий текст ниже
+      setValidationMessage(error instanceof FormValidationError ? error.message : '')
       setSubmitStatus('error')
     } finally {
       setIsSubmitting(false)
@@ -73,11 +78,11 @@ export default function ConsultationForm() {
         />
         <label htmlFor="consultation-privacy" className="text-sm xs:text-base text-sage-800 leading-relaxed cursor-pointer flex-1">
           Отправляя свои персональные данные, Вы соглашаетесь с{' '}
-          <Link href="/privacy" target="_blank" className="text-accent-500 hover:text-accent-600 underline font-medium">
+          <Link href="/privacy" target="_blank" className="text-accent-700 hover:text-accent-800 underline font-medium">
             Положением о персональных данных
           </Link>
           {' '}и принимаете условия{' '}
-          <Link href="/offer" target="_blank" className="text-accent-500 hover:text-accent-600 underline font-medium">
+          <Link href="/offer" target="_blank" className="text-accent-700 hover:text-accent-800 underline font-medium">
             Публичной оферты
           </Link>
         </label>
@@ -89,8 +94,10 @@ export default function ConsultationForm() {
           </div>
         )}
         {submitStatus === 'error' && (
-          <div className="p-3 xs:p-4 bg-red-100 text-red-700 rounded-lg text-sm xs:text-base">
-            Произошла ошибка. Пожалуйста, попробуйте ещё раз или свяжитесь со мной напрямую.
+          <div role="alert" className="p-3 xs:p-4 bg-red-100 text-red-700 rounded-lg text-sm xs:text-base">
+            {validationMessage
+              ? `Произошла ошибка: ${validationMessage}.`
+              : 'Произошла ошибка. Пожалуйста, попробуйте ещё раз или свяжитесь со мной напрямую.'}
           </div>
         )}
       </div>

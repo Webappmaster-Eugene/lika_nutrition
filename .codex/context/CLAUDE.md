@@ -25,6 +25,7 @@ SEO-лендинг с блогом: Next.js 14 App Router, собранный в
 | Изображения | `app/public/images/` |
 | Деплой | `app/Dockerfile`, `app/docker-compose.yml`, `app/nginx.conf`, `app/DOKPLOY_SETUP.md` |
 | Инфраструктура агентов | `app/scripts/codex/`, `app/docs/CODEX.md` |
+| Тесты | `app/tests/`, `app/scripts/test/`, `app/docs/TESTING.md`, CI `app/.github/workflows/tests.yml` |
 
 ## 2. Команды
 
@@ -47,10 +48,26 @@ npm run docker:up
 npm run docker:logs
 ```
 
-**Автотестов в проекте нет.** Это значит не «тесты пройдены», а «такой проверки
-не существует». Сквозная проверка здесь одна — `npm run build`: она проходит по
-всем страницам и падает на сломанном экспорте. Визуальные изменения дополнительно
-смотри в браузере.
+Автотесты — пять уровней, подробности и список известных дефектов в
+`app/docs/TESTING.md`:
+
+```sh
+npm test                        # контент (услуги, цены, блог, картинки) + юнит — секунды
+npm run test:build              # next build с NEXT_PUBLIC_SITE_URL=https://likanutrition.ru
+npm run test:integration:build  # проверки готового out/: мета, JSON-LD, sitemap, ссылки
+npm run test:serve              # продовый образ → lika-test-nginx на :8090
+npm run test:integration:nginx  # коды, редиректы, заголовки, кэш, gzip
+npm run test:e2e:docker         # e2e + формы (Telegram замокан) + axe — в образе Playwright
+npm run test:visual             # скриншоты 375/1440; эталоны — только test:visual:update
+npm run test:serve:down
+npm run test:all                # всё подряд, как CI (.github/workflows/tests.yml)
+```
+
+Изменил контент или статью — `npm test`. Изменил вёрстку — `test:visual`; если изменение
+намеренное, перегенерируй эталоны через Docker и просмотри diff PNG. Тест с пометкой
+`it.fails`/`test.fail` и словом «ДЕФЕКТ» фиксирует реальный баг: исправил баг — сними
+пометку, а не наоборот. Реальные заявки тесты не отправляют: `api.telegram.org`
+перехвачен, внешний интернет в браузере тестов закрыт.
 
 Скрипты `convert-docx` и `docker:test` ссылаются на отсутствующие в репозитории
 `scripts/convert-docx.ts` и `test-docker.sh` — они не работают. Не чини их мимоходом
@@ -114,6 +131,17 @@ handlers, `middleware.ts`, серверные экшены, ISR и `revalidate` 
   и цены в разметке хуже их отсутствия.
 - `images.unoptimized: true` — Next картинки не пережимает. В браузер уедет ровно
   тот файл, что лежит в `public/images/**`; вес правит автор.
+  Фото с телефона перед добавлением: сторона до 1600px, JPEG ~80%, без EXIF — в
+  оригиналах iPhone лежат GPS-координаты съёмки. Лимит 500 КБ проверяет `npm test`.
+- Мета страницы — `buildPageMetadata` из `src/lib/utils/metadata.ts`: Next сливает
+  `openGraph`/`twitter` поверхностно, и свой `openGraph` страницы без `images` стирает
+  картинку layout. canonical задаёт страница, не layout (иначе 404 получает canonical главной).
+- Пункты шапки — `/#секция`, а не `#секция`: шапка есть на всех страницах.
+
+**nginx.** Заголовки безопасности — только `include` снипета `nginx-security-headers.conf` в
+каждом `location` (`add_header` внутри location отменяет заголовки уровня server). `try_files`
+без фолбэка на `/index.html` — иначе любой адрес отдаёт главную с кодом 200.
+`absolute_redirect off` обязателен: за Traefik редирект на слэш уводил на `http://`.
 
 ## 6. Прод
 

@@ -4,10 +4,9 @@ export function validateEmail(email: string): boolean {
 }
 
 export function validatePhone(phone: string): boolean {
-  // Российский формат телефона: +7 (XXX) XXX-XX-XX или 8XXXXXXXXXX
-  const phoneRegex = /^(\+7|8)[\s-]?\(?\d{3}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}$/
-  const cleaned = phone.replace(/\s|-|\(|\)/g, '')
-  return cleaned.length >= 10 && cleaned.length <= 12
+  // Любой формат записи (+7 (XXX) XXX-XX-XX, 8XXXXXXXXXX, зарубежный) - но только цифры
+  const cleaned = phone.replace(/[\s\-()]/g, '')
+  return /^\+?\d{10,12}$/.test(cleaned)
 }
 
 export function validateName(name: string): boolean {
@@ -17,6 +16,14 @@ export function validateName(name: string): boolean {
 export function validateMessage(message: string, required: boolean = false): boolean {
   if (!required && !message.trim()) return true
   return message.trim().length >= 10 && message.trim().length <= 2000
+}
+
+/** Ошибка валидации: её текст показывается посетителю как есть */
+export class FormValidationError extends Error {
+  constructor(public readonly errors: ValidationErrors) {
+    super(Object.values(errors).join('. '))
+    this.name = 'FormValidationError'
+  }
 }
 
 export interface ValidationErrors {
