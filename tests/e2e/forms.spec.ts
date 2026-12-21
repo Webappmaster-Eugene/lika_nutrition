@@ -288,9 +288,9 @@ test('Метрика и GA4 только с разрешения, цель по�
   await page.getByRole('button', { name: 'Разрешить' }).click()
   await expect.poll(() => loaded).toBe(1)
   await expect.poll(() => googleLoaded).toBe(1)
-  expect((await google()).filter(row => row[1] === 'page_view')).toHaveLength(1)
+  expect((await google()).filter(row => row[1] === 'page_view')).toHaveLength(0)
   expect((await google()).find(row => row[0] === 'config')?.[2]).toMatchObject({
-    send_page_view: false, allow_google_signals: false,
+    send_page_view: true, allow_google_signals: false,
   })
   const events = () => page.evaluate(() => (window.ym?.a ?? []).filter((row) => row[1] === 'reachGoal'))
   await fill(page)
@@ -314,4 +314,20 @@ test('Метрика и GA4 только с разрешения, цель по�
   expect(googleLoaded).toBe(1)
   await expect(page.getByRole('button', { name: 'Настроить аналитику' })).toBeVisible()
   expect(loaded).toBe(1)
+})
+
+test('GA4 учитывает начальный просмотр и переход ровно по одному разу', async ({ page }) => {
+  await page.route('https://www.googletagmanager.com/**', route =>
+    route.fulfill({ contentType: 'application/javascript', body: '/* тег загружен */' }))
+  await page.route('https://mc.yandex.ru/**', route =>
+    route.fulfill({ contentType: 'application/javascript', body: '/* тег загружен */' }))
+  await gotoReady(page, '/blog/')
+  await page.getByRole('button', { name: 'Разрешить' }).click()
+  const views = () => page.evaluate(() => (window.dataLayer ?? []).map(row => Array.from(row)).filter(row =>
+    (row[0] === 'config' && row[2]?.send_page_view) || (row[0] === 'event' && row[1] === 'page_view')
+  ).map(row => new URL(row[2].page_location).pathname))
+  await expect.poll(views).toEqual(['/blog/'])
+  await page.locator('a[href^="/blog/"][href$="/"]').filter({ has: page.locator('h2, h3') }).first().click()
+  await expect(page).toHaveURL(/\/blog\/[^/]+\/$/)
+  await expect.poll(views).toEqual(['/blog/', new URL(page.url()).pathname])
 })

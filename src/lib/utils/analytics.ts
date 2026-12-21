@@ -54,7 +54,7 @@ function initGoogle(url: string, referrer: string) {
   window.gtag('consent', initial ? 'default' : 'update', { ...adsOff, analytics_storage: 'granted' })
   if (initial) window.gtag('js', new Date())
   window.gtag('config', measurementId, {
-    send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
+    send_page_view: initial, allow_google_signals: false, allow_ad_personalization_signals: false,
     page_location: url, page_referrer: referrer,
   })
   appendTag('https://www.googletagmanager.com/gtag/js?id=' + measurementId)
@@ -67,6 +67,9 @@ export function recordView(path: string) {
     ? location.origin + previous
     : document.referrer ? new URL(document.referrer).origin : ''
 
+  // При первой загрузке тег сам отправляет просмотр. На SPA-переходах и после
+  // повторного согласия скрипт уже загружен, поэтому отправляем событие вручную.
+  const firstView = !active && !window.gtag
   if (!active) {
     track(initYandex)
     track(() => initGoogle(url, referrer))
@@ -74,9 +77,11 @@ export function recordView(path: string) {
   }
 
   track(() => window.ym?.(counter, 'hit', url, { referer: referrer }))
-  track(() => window.gtag?.('event', 'page_view', {
-    send_to: measurementId, page_location: url, page_referrer: referrer,
-  }))
+  if (!firstView) {
+    track(() => window.gtag?.('event', 'page_view', {
+      send_to: measurementId, page_location: url, page_referrer: referrer,
+    }))
+  }
   previous = path
 }
 
