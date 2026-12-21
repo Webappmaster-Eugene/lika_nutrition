@@ -261,12 +261,18 @@ test.describe('форма заявки: отправка (Telegram API замо�
   })
 })
 
-test('Метрика только с разрешения, цель после подтверждения без данных формы', async ({ page }) => {
+test('Метрика и GA4 только с разрешения, цель после подтверждения без данных формы', async ({ page }) => {
   await configureTelegram(page)
   let success = false
   await mockTelegram(page, (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: success }) }),
   )
+  let googleLoaded = 0
+  await page.route('https://www.googletagmanager.com/gtag/js?id=G-QVHLCLP84H', (route) => {
+    googleLoaded++
+    return route.fulfill({ contentType: 'application/javascript', body: '/* локальная очередь GA4 */' })
+  })
+  const google = () => page.evaluate(() => (window.dataLayer ?? []).map(row => Array.from(row)))
   let loaded = 0
   await page.route('https://mc.yandex.ru/metrika/tag.js', (route) => {
     loaded++
@@ -276,22 +282,36 @@ test('Метрика только с разрешения, цель после �
   await page.getByRole('button', { name: 'Отклонить' }).click()
   await expect(page.getByRole('button', { name: 'Настроить аналитику' })).toBeVisible()
   expect(loaded).toBe(0)
+  expect(googleLoaded).toBe(0)
+  expect(await google()).toEqual([])
   await page.getByRole('button', { name: 'Настроить аналитику' }).click()
   await page.getByRole('button', { name: 'Разрешить' }).click()
   await expect.poll(() => loaded).toBe(1)
+  await expect.poll(() => googleLoaded).toBe(1)
+  expect((await google()).filter(row => row[1] === 'page_view')).toHaveLength(1)
+  expect((await google()).find(row => row[0] === 'config')?.[2]).toMatchObject({
+    send_page_view: false, allow_google_signals: false,
+  })
   const events = () => page.evaluate(() => (window.ym?.a ?? []).filter((row) => row[1] === 'reachGoal'))
   await fill(page)
   await f.consent.check()
   await f.submit.click()
   await expect(page.getByText(ERROR)).toBeVisible()
   expect(await events()).toEqual([])
+  expect((await google()).filter(row => row[1] === 'generate_lead')).toHaveLength(0)
   success = true
   await f.submit.click()
   await expect(page.getByText(SUCCESS)).toBeVisible()
   expect(await events()).toEqual([[115242545, 'reachGoal', 'consultation_sent']])
+  const leads = (await google()).filter(row => row[1] === 'generate_lead')
+  expect(leads).toHaveLength(1)
+  expect(leads[0][2]).toMatchObject({ send_to: 'G-QVHLCLP84H', source_action: 'consultation_sent' })
+  for (const value of Object.values(VALID)) expect(JSON.stringify(await google())).not.toContain(value)
   await page.getByRole('button', { name: 'Настроить аналитику' }).click()
   await page.getByRole('button', { name: 'Отклонить' }).click()
+  await expect.poll(() => page.evaluate(() => window['ga-disable-G-QVHLCLP84H'])).toBe(true)
   await page.reload()
+  expect(googleLoaded).toBe(1)
   await expect(page.getByRole('button', { name: 'Настроить аналитику' })).toBeVisible()
   expect(loaded).toBe(1)
 })

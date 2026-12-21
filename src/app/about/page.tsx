@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { buildPageMetadata } from '@/lib/utils/metadata'
 import Link from 'next/link'
-import Image from 'next/image'
+import { Portrait } from '@/components/ui/Portrait'
 import {
   ArrowLeft,
   AlertCircle,
@@ -84,14 +84,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-xl">
-              <Image
-                src="/images/photos/photo-2.jpg"
-                alt="Лика Надточеева — нутрициолог"
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 50vw"
-                priority
-              />
+              <Portrait photo={2} alt="Лика Надточеева — нутрициолог" priority />
             </div>
           </div>
 

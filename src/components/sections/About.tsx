@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import Image from 'next/image'
+import { Portrait } from '@/components/ui/Portrait'
 import AnimatedSection from '@/components/ui/AnimatedSection'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { BotanicalDecoration } from '@/components/ui/BotanicalDecoration'
@@ -32,13 +32,7 @@ export default function About() {
             <div className="absolute -inset-3 border-2 border-sage-300/40 rounded-3xl" />
             <div className="absolute -inset-1 border border-accent-300/30 rounded-2xl" />
             <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-xl">
-              <Image
-                src="/images/photos/photo-2.jpg"
-                alt="Лика Надточеева — нутрициолог"
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
+              <Portrait photo={2} alt="Лика Надточеева — нутрициолог" />
             </div>
             <BotanicalDecoration
               variant="branch"

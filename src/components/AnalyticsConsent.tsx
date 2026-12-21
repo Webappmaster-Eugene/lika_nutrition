@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { recordGoal, recordView, stopTracking } from '@/lib/utils/analytics'
 
-const storageKey = 'lika-analytics-v1'
+const storageKey = 'lika-analytics-v2'
 type Choice = 'yes' | 'no' | 'ask'
 
 export default function AnalyticsConsent() {
@@ -61,7 +61,7 @@ export default function AnalyticsConsent() {
   }
   return (
     <aside aria-label="Аналитика сайта" className="fixed bottom-3 inset-x-3 z-[51] mx-auto max-w-2xl rounded-xl bg-white shadow-lg border border-sage-200 p-4 text-sage-900 text-sm sm:flex items-center gap-4">
-      <p>Разрешить Яндекс Метрике использовать cookie для подсчёта посещений и заявок? Поля форм не передаются.{' '}
+      <p>Разрешить Яндекс Метрике и Google Analytics использовать cookie для подсчёта посещений и заявок? Поля форм не передаются.{' '}
         <Link className="underline" href="/privacy/">Подробнее</Link>
       </p>
       <div className="flex gap-2 mt-3 sm:mt-0">

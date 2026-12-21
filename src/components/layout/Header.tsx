@@ -29,11 +29,8 @@ export default function Header() {
   }, [])
 
   return (
-    <motion.header
+    <header
       role="banner"
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
       className={`fixed top-0 left-0 right-0 z-50 bg-white transition-shadow duration-300 ${
         isScrolled ? 'shadow-lg' : ''
       }`}
@@ -45,7 +42,7 @@ export default function Header() {
             className="flex items-center gap-2 hover:opacity-80 transition-opacity"
           >
             <Image
-              src="/images/logo.png"
+              src="/images/fast/logo-324.webp"
               alt="Лика Надточеева - нутрициолог"
               width={647}
               height={391}
@@ -117,6 +114,6 @@ export default function Header() {
           )}
         </AnimatePresence>
       </div>
-    </motion.header>
+    </header>
   )
 }

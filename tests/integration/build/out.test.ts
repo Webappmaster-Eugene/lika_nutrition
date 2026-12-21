@@ -427,3 +427,21 @@ describe('CSS', () => {
     expect(broken).toEqual([])
   })
 })
+
+describe('первый экран главной', () => {
+  it('показывает слоган сразу и отдаёт фотографии подходящей ширины', () => {
+    const hero = page('/').querySelector('#hero')
+    expect(hero?.querySelector('p')?.getAttribute('style') ?? '').not.toContain('opacity:0')
+    const portrait = hero?.querySelector('picture img')
+    expect(portrait?.getAttribute('loading')).toBe('eager')
+    expect(portrait?.getAttribute('fetchpriority')).toBe('high')
+    const variants = hero?.querySelector('picture source')?.getAttribute('srcset')?.split(', ') ?? []
+    expect(variants).toHaveLength(2)
+    for (const variant of variants) {
+      const [file, width] = variant.split(' ')
+      const buf = fs.readFileSync(path.join(OUT_DIR, file))
+      expect(buf.toString('ascii', 8, 12)).toBe('WEBP')
+      expect(buf.length).toBeLessThan(width === '480w' ? 75000 : 150000)
+    }
+  })
+})

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { Portrait } from '@/components/ui/Portrait'
 import Image from 'next/image'
 import Link from 'next/link'
 import ConsultationForm from '@/components/forms/ConsultationForm'
@@ -85,13 +86,7 @@ export default function ContactFooter() {
                 <div className="absolute -inset-3 border-2 border-accent-300/40 rounded-3xl" />
                 <div className="absolute -inset-1 border border-sage-300/30 rounded-2xl" />
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-xl">
-                  <Image
-                    src="/images/photos/photo-3.jpg"
-                    alt="Лика Надточеева — нутрициолог"
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
+                  <Portrait photo={3} alt="Лика Надточеева — нутрициолог" />
                 </div>
               </motion.div>
             </div>
@@ -115,7 +110,7 @@ export default function ContactFooter() {
           >
             <SmoothScrollLink href="#hero" className="block">
               <Image
-                src="/images/logo.png"
+                src="/images/fast/logo-324.webp"
                 alt="Лика Надточеева - нутрициолог"
                 width={647}
                 height={391}

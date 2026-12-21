@@ -8,13 +8,13 @@ import { getStructuredDataGraph } from '@/lib/utils/seo'
 import { DEFAULT_OG_IMAGE } from '@/lib/utils/metadata'
 
 const inter = Inter({
-  subsets: ['cyrillic', 'latin'],
+  subsets: ['cyrillic'],
   variable: '--font-inter',
   display: 'swap',
 })
 
 const playfair = Playfair_Display({
-  subsets: ['cyrillic', 'latin'],
+  subsets: ['cyrillic'],
   variable: '--font-playfair',
   display: 'swap',
 })
