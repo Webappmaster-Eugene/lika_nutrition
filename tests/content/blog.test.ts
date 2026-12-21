@@ -18,7 +18,7 @@ import { checkLinks, headingLevelSkips, parseMarkdown } from '../helpers/markdow
 // Схема frontmatter по факту кода (src/lib/utils/blog.ts) и CLAUDE.md:
 // title, excerpt (он же meta description), date, image, tags.
 // Slug берётся из имени файла; поле slug во frontmatter код игнорирует.
-const ALLOWED_KEYS = new Set(['title', 'excerpt', 'date', 'image', 'tags'])
+const ALLOWED_KEYS = new Set(['title', 'excerpt', 'date', 'updated', 'image', 'tags'])
 const TITLE_MAX = 70 // + суффикс шаблона « | Нутрициолог Лика Надточеева»
 const EXCERPT_MIN = 50
 const EXCERPT_MAX = 160
@@ -29,10 +29,7 @@ type CaseKey = 'noBodyH1' | 'image' | 'notDemo' | 'thin'
 
 const KNOWN: Record<string, Partial<Record<CaseKey, string>>> = {
   'example-article': {
-    image: 'image: "" — пустая строка вместо отсутствующего поля',
-    notDemo: 'демо-статья шаблона (slug example-article, дата 2024-01-15) опубликована в блоге и sitemap',
-    noBodyH1: 'статья начинается с «# …» (на странице его срезает stripLeadingH1, но в исходнике он остаётся)',
-    thin: 'тело 783 символа — тонкий контент, плохо для SEO',
+    notDemo: 'сохранены исходный URL example-article и дата публикации 2024-01-15',
   },
 }
 
@@ -104,6 +101,13 @@ describe.each(slugs)('статья %s', (slug) => {
 
   it('date не в будущем (отложенной публикации в коде нет: статья выходит сразу)', () => {
     expect(data.date <= todayIso()).toBe(true)
+  })
+
+  it('дата обновления и ссылки на услугу и источники', () => {
+    expect(isValidIsoDate(data.updated)).toBe(true)
+    expect(data.updated >= data.date && data.updated <= todayIso()).toBe(true)
+    expect(content).toContain('](/services/)')
+    expect(content.split('](https://').length).toBeGreaterThanOrEqual(3)
   })
 
   it('tags — непустой массив уникальных непустых строк', () => {

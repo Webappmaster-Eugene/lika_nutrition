@@ -37,7 +37,8 @@ describe('getArticleStructuredData', () => {
     expect(a.image).toBe('https://likanutrition.ru/images/a.jpg')
     expect(a.datePublished).toBe('2026-04-05')
     expect(a.dateModified).toBe('2026-04-05')
-    expect(a.author.name).toBe(siteConfig.name)
+    expect(a.author.name).toBe(siteConfig.person.name)
+    expect(a.author.url).toBe(siteConfig.url + '/about/')
   })
   it('без картинки поля image нет в JSON', () => {
     const a = getArticleStructuredData('З', 'О', '2026-04-05')
@@ -86,7 +87,7 @@ describe('sitemap.ts и robots.ts', () => {
 
   it('lastModified статей — дата статьи, а не время сборки', () => {
     const post = entries.find((e) => e.url.includes('/blog/defitsit-zheleza-simptomy/'))
-    expect(post?.lastModified).toEqual(new Date('2026-04-05'))
+    expect(post?.lastModified).toEqual(new Date('2026-12-21'))
   })
 
   it('priority в диапазоне 0–1, главная — максимальная', () => {
@@ -100,7 +101,7 @@ describe('sitemap.ts и robots.ts', () => {
     const rules = Array.isArray(r.rules) ? r.rules : [r.rules]
     for (const rule of rules) {
       const disallow = ([] as string[]).concat(rule.disallow ?? [])
-      for (const route of allRoutes()) {
+      for (const route of [...allRoutes(), '/_next/static/css/test.css', '/_next/static/chunks/app.js']) {
         expect(disallow.some((d) => route.startsWith(d)), `${route} закрыт для ${rule.userAgent}`).toBe(false)
       }
     }

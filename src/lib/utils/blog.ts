@@ -26,6 +26,7 @@ export function getAllPosts(): BlogPost[] {
         title: data.title || '',
         excerpt: data.excerpt || '',
         date: data.date || '',
+        updated: data.updated,
         image: data.image || '',
         tags: data.tags || [],
         content,
@@ -56,6 +57,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
       title: data.title || '',
       excerpt: data.excerpt || '',
       date: data.date || '',
+      updated: data.updated,
       image: data.image || '',
       tags: data.tags || [],
       content,
@@ -73,7 +75,10 @@ export function stripLeadingH1(content: string): string {
 
 export async function getPostContentHtml(content: string): Promise<string> {
   const processedContent = await remark().use(html).process(stripLeadingH1(content))
-  return processedContent.toString()
+  return processedContent.toString().replace(
+    /<a href="https:\/\//g,
+    '<a target="_blank" rel="noopener noreferrer" href="https://'
+  )
 }
 
 export function getAllTags(): string[] {

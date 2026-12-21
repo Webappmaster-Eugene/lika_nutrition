@@ -76,6 +76,11 @@ describe('submitConsultationForm', () => {
     await expect(submitConsultationForm(valid)).rejects.toThrow()
   })
 
+  it('HTTP 200 без подтверждения Bot API не считается отправленной заявкой', async () => {
+    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ ok: false }), { status: 200 }))
+    await expect(submitConsultationForm(valid)).rejects.toThrow()
+  })
+
   it('сетевая ошибка пробрасывается', async () => {
     fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'))
     await expect(submitConsultationForm(valid)).rejects.toThrow('Failed to fetch')

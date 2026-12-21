@@ -1,3 +1,4 @@
+import AnalyticsConsent from '@/components/AnalyticsConsent'
 import type { Metadata } from 'next'
 import { Inter, Playfair_Display } from 'next/font/google'
 import './globals.css'
@@ -119,6 +120,7 @@ export default function RootLayout({
         </a>
         <Header />
         <main id="main-content" className="min-h-screen w-full max-w-full overflow-x-hidden" role="main">{children}</main>
+        <AnalyticsConsent />
       </body>
     </html>
   )

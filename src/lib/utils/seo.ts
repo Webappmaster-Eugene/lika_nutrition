@@ -35,6 +35,7 @@ export interface StructuredDataArticle {
   author: {
     '@type': string
     name: string
+    url: string
   }
   publisher: {
     '@type': string
@@ -161,7 +162,8 @@ export function getArticleStructuredData(
   title: string,
   description: string,
   datePublished: string,
-  image?: string
+  image?: string,
+  dateModified = datePublished
 ): StructuredDataArticle {
   return {
     '@context': 'https://schema.org',
@@ -170,10 +172,11 @@ export function getArticleStructuredData(
     description,
     image: image ? `${siteConfig.url}${image}` : undefined,
     datePublished,
-    dateModified: datePublished,
+    dateModified,
     author: {
       '@type': 'Person',
-      name: siteConfig.name,
+      name: siteConfig.person.name,
+      url: siteConfig.url + '/about/',
     },
     publisher: {
       '@type': 'Organization',

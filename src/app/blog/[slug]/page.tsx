@@ -53,7 +53,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     post.title,
     post.excerpt,
     post.date,
-    post.image
+    post.image,
+    post.updated
   )
 
   const formattedDate = new Date(post.date).toLocaleDateString('ru-RU', {
@@ -97,6 +98,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             )}
           </div>
 
+          <p className="mb-6 text-sm text-sage-800">
+            Автор — <Link rel="author" href="/about/" className="underline">Лика Надточеева</Link>, нутрициолог
+            {post.updated && <> · Обновлено <time dateTime={post.updated}>{new Date(post.updated).toLocaleDateString('ru-RU')}</time></>}
+          </p>
+
           {/* Изображение */}
           {post.image && (
             <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-lg mb-10">
@@ -137,7 +143,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   Превентивный нутрициолог, health-coach
                 </p>
                 <Link
-                  href="/about"
+                  href="/about/"
                   className="text-accent-700 hover:text-accent-800 text-sm font-medium"
                 >
                   Подробнее обо мне &rarr;

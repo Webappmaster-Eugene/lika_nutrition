@@ -1,5 +1,6 @@
 'use client'
 
+import { recordGoal } from '@/lib/utils/analytics'
 import { useState } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -32,6 +33,7 @@ export default function ContactForm() {
     try {
       await submitContactForm(formData)
       setSubmitStatus('success')
+      recordGoal('contact_sent')
       setFormData({ name: '', phone: '', email: '', message: '' })
       setPrivacyAccepted(false)
     } catch (error) {

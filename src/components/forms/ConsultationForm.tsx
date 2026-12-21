@@ -1,5 +1,7 @@
 'use client'
 
+import { socialLinks } from '@/lib/constants/social'
+import { recordGoal } from '@/lib/utils/analytics'
 import { useState } from 'react'
 import Link from 'next/link'
 import Button from '@/components/ui/Button'
@@ -30,6 +32,7 @@ export default function ConsultationForm() {
     try {
       await submitConsultationForm(formData)
       setSubmitStatus('success')
+      recordGoal('consultation_sent')
       setFormData({ name: '', phone: '', email: '', message: '' })
       setPrivacyAccepted(false)
     } catch (error) {
@@ -104,6 +107,11 @@ export default function ConsultationForm() {
       <Button type="submit" variant="cta" disabled={isSubmitting || !privacyAccepted} className="w-full">
         {isSubmitting ? 'Отправка...' : 'ЗАПИСАТЬСЯ'}
       </Button>
+      <p className="text-center text-sm text-sage-900">
+        <a href={socialLinks.telegram} className="font-medium underline" rel="noopener noreferrer" target="_blank">
+          Написать Лике в Telegram
+        </a>
+      </p>
     </form>
   )
 }

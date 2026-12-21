@@ -59,6 +59,15 @@ describe('состав out/', () => {
 
   it('нет лишних HTML-страниц (забытых маршрутов, черновиков)', () => {
     const expected = new Set([...ROUTES.map((r) => path.join(r.slice(1), 'index.html')), '404.html', '404/index.html'])
+    const proofs = fs.readdirSync('public').filter((file) => /^(google[a-f0-9]+|yandex_[a-f0-9]+)\.html$/.test(file))
+    expect(proofs).toHaveLength(2)
+    for (const file of proofs) {
+      const html = fs.readFileSync(path.join(OUT_DIR, file), 'utf8')
+      if (file.startsWith('google')) expect(html.trim()).toBe('google-site-verification: ' + file)
+      else expect(html).toContain('Verification: ' + file.slice(7, -5))
+      expect(html).not.toContain('<script')
+      expected.add(file)
+    }
     const extra = listFiles(OUT_DIR, '.html').filter((f) => !expected.has(f))
     expect(extra).toEqual([])
   })
@@ -309,6 +318,10 @@ describe('блог в HTML', () => {
 
     it('Article JSON-LD соответствует frontmatter', () => {
       const article = jsonLd(page(post.route)).find((i) => types(i).includes('Article'))
+      expect(article).toMatchObject({
+        author: { name: 'Лика Надточеева', url: SITE_URL + '/about/' },
+        dateModified: post.data.updated,
+      })
       expect(article).toMatchObject({ headline: post.data.title, description: post.data.excerpt, datePublished: post.data.date })
     })
 

@@ -36,9 +36,9 @@ async function sendToTelegram(message: string): Promise<void> {
     }),
   })
 
-  if (!response.ok) {
-    const error = await response.json()
-    throw new Error(error.description || 'Ошибка при отправке сообщения')
+  const result = await response.json()
+  if (!response.ok || result?.ok !== true) {
+    throw new Error(result?.description || 'Ошибка при отправке сообщения')
   }
 }
 

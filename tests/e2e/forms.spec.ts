@@ -260,3 +260,38 @@ test.describe('форма заявки: отправка (Telegram API замо�
     await expect(f.email).toHaveValue(VALID.email)
   })
 })
+
+test('Метрика только с разрешения, цель после подтверждения без данных формы', async ({ page }) => {
+  await configureTelegram(page)
+  let success = false
+  await mockTelegram(page, (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: success }) }),
+  )
+  let loaded = 0
+  await page.route('https://mc.yandex.ru/metrika/tag.js', (route) => {
+    loaded++
+    return route.fulfill({ contentType: 'application/javascript', body: '/* локальная очередь */' })
+  })
+  const f = await openForm(page)
+  await page.getByRole('button', { name: 'Отклонить' }).click()
+  await expect(page.getByRole('button', { name: 'Настроить аналитику' })).toBeVisible()
+  expect(loaded).toBe(0)
+  await page.getByRole('button', { name: 'Настроить аналитику' }).click()
+  await page.getByRole('button', { name: 'Разрешить' }).click()
+  await expect.poll(() => loaded).toBe(1)
+  const events = () => page.evaluate(() => (window.ym?.a ?? []).filter((row) => row[1] === 'reachGoal'))
+  await fill(page)
+  await f.consent.check()
+  await f.submit.click()
+  await expect(page.getByText(ERROR)).toBeVisible()
+  expect(await events()).toEqual([])
+  success = true
+  await f.submit.click()
+  await expect(page.getByText(SUCCESS)).toBeVisible()
+  expect(await events()).toEqual([[115242545, 'reachGoal', 'consultation_sent']])
+  await page.getByRole('button', { name: 'Настроить аналитику' }).click()
+  await page.getByRole('button', { name: 'Отклонить' }).click()
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Настроить аналитику' })).toBeVisible()
+  expect(loaded).toBe(1)
+})
